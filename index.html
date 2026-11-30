@@ -9,17 +9,25 @@
 </head>
 <body>
   <main class="task-app">
-    <h1>My Task List</h1>
+    <header class="app-header">
+      <div class="header-icon" aria-hidden="true">✅</div>
+      <div class="header-text">
+        <h1>My Task List</h1>
+        <p class="subtitle">Stay organised, one task at a time.</p>
+      </div>
+      <span id="task-count" class="task-count-badge" aria-live="polite">0 tasks</span>
+    </header>
 
     <form id="form" class="task-form">
-      <label for="text" class="task-label">Task</label>
+      <label for="text" class="task-label">New Task</label>
       <div class="input-row">
         <input
           id="text"
           type="text"
           maxlength="200"
-          placeholder="Enter a new task..."
+          placeholder="What needs to be done?"
           autocomplete="off"
+          aria-label="New task text"
         >
         <button type="submit" class="add-btn">Add</button>
       </div>
@@ -27,8 +35,13 @@
 
     <p id="message" class="message" role="status" aria-live="polite"></p>
 
-    <ul id="list" class="task-list"></ul>
-    <p id="empty-state" class="empty-state">No tasks yet. Add a task above to get started!</p>
+    <ul id="list" class="task-list" aria-label="Task list"></ul>
+
+    <div id="empty-state" class="empty-state" aria-live="polite">
+      <span class="empty-icon" aria-hidden="true">📋</span>
+      <p>No tasks yet.</p>
+      <p class="empty-hint">Add your first task above to get started!</p>
+    </div>
   </main>
 </body>
 </html>
